@@ -20,6 +20,7 @@
     --sage-dark: #8AA882;
     --sage-wash: #E1E8DB;
     --turquoise: #176B66;
+    --nav-bg: rgba(253, 248, 245, 0.94);
     --charcoal: #3A3530;
     --warm-gray: #7A726C;
     --gold: #C9A96E;
@@ -77,19 +78,19 @@ img {
 
 /* ── NAVIGATION ── */
 .navbar {
-    background: var(--turquoise);
+    background: var(--nav-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     position: sticky;
     top: 0;
     z-index: 100;
     padding: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid var(--border);
     transition: box-shadow 0.3s ease;
 }
 
 .navbar.scrolled {
-    box-shadow: 0 4px 20px rgba(23, 107, 102, 0.35);
+    box-shadow: 0 4px 20px rgba(58, 53, 48, 0.08);
 }
 
 .nav-container {
@@ -104,7 +105,6 @@ img {
 .logo-img {
     height: 92px;
     width: auto;
-    filter: brightness(0) invert(1);
 }
 
 .nav-menu {
@@ -121,7 +121,7 @@ img {
     font-weight: 400;
     letter-spacing: 2.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.84);
+    color: var(--warm-gray);
     transition: color 0.3s ease;
     position: relative;
 }
@@ -144,7 +144,7 @@ img {
 
 .nav-menu a:hover,
 .nav-menu a.active {
-    color: white;
+    color: var(--charcoal);
 }
 
 .contact-btn {
@@ -976,7 +976,7 @@ footer {
 
     .hamburger {
         display: block;
-        color: white;
+        color: var(--charcoal);
     }
 
     .nav-menu {
@@ -987,10 +987,10 @@ footer {
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--turquoise);
-        box-shadow: 0 8px 24px rgba(23, 107, 102, 0.24);
+        background: var(--warm-white);
+        box-shadow: 0 8px 24px rgba(58, 53, 48, 0.08);
         padding: 1rem 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        border-top: 1px solid var(--border);
     }
 
     .nav-menu.open {
