@@ -888,10 +888,12 @@ footer {
 
 /* ── FEATURED TESTIMONIAL (sidebar) ── */
 .featured-testimonial {
-    background: white;
+    background:
+        radial-gradient(circle at 100% 100%, rgba(138, 168, 130, 0.55) 0%, rgba(168, 184, 154, 0.22) 35%, rgba(168, 184, 154, 0) 68%),
+        white;
     border-radius: 16px;
     padding: 2rem;
-    border-left: 3px solid var(--sage);
+    border: 1px solid var(--border);
     box-shadow: 0 2px 20px rgba(58, 53, 48, 0.05);
     position: sticky;
     top: 100px;

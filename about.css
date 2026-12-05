@@ -70,8 +70,7 @@
 }
 
 .about-quote {
-    border-left: 3px solid var(--dusty-rose);
-    padding: 1rem 0 1rem 1.5rem;
+    padding: 1rem 0;
     margin: 2rem 0;
     font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
