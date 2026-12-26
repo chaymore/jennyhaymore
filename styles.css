@@ -940,7 +940,7 @@ footer {
     background: white;
     border-radius: 16px;
     padding: 2rem;
-    border-left: 3px solid var(--sage);
+    border: 1px solid var(--border);
     box-shadow: 0 2px 20px rgba(58, 53, 48, 0.05);
     position: sticky;
     top: 140px;
