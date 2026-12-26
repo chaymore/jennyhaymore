@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jenny Haymore | Haymore Happy Homes | Metro First Realty</title>
-    <link rel="stylesheet" href="styles.css?v=13">
+    <link rel="stylesheet" href="styles.css?v=14">
 </head>
-<body>
+<body class="home">
 
     <!-- Navigation -->
     <nav class="navbar">
@@ -14,7 +14,7 @@
             <div class="logo">
                 <img src="JENNY HAYMORE LOGO - 2.png" alt="Jenny Haymore Logo" class="logo-img">
             </div>
-            <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">&#9776;</button>
+            <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false">&#9776;</button>
             <ul class="nav-menu">
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="search.html">Search Listings</a></li>
@@ -130,17 +130,17 @@
                 <p class="eyebrow" style="color: var(--sage);">How I Can Help</p>
                 <h2>Whether You're <em>Buying</em> or <em>Selling</em></h2>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; max-width: 800px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto;">
                 <div style="background: white; border-radius: 16px; padding: 3rem 2.5rem; text-align: center; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(58,53,48,0.05); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                     <p class="eyebrow" style="color: var(--dusty-rose); margin-bottom: 16px;">For Buyers</p>
-                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--charcoal); margin-bottom: 1rem;">Find Your <em style="color: var(--dusty-rose); font-style: italic;">Dream Home</em></h3>
-                    <p style="font-size: 14px; color: var(--warm-gray); line-height: 1.8; margin-bottom: 2rem;">Step-by-step guidance, checklists, and a hand to hold through the entire home buying process.</p>
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 37px; font-weight: 400; color: var(--charcoal); margin-bottom: 1rem;">Find Your <em style="color: var(--dusty-rose); font-style: italic;">Dream Home</em></h3>
+                    <p style="font-size: 19px; color: var(--warm-gray); line-height: 1.8; margin-bottom: 2rem;">Step-by-step guidance, checklists, and a hand to hold through the entire home buying process.</p>
                     <a href="buyers.html" class="secondary-button">Buyer Resources &rarr;</a>
                 </div>
                 <div style="background: white; border-radius: 16px; padding: 3rem 2.5rem; text-align: center; border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(58,53,48,0.05); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                     <p class="eyebrow" style="color: var(--sage); margin-bottom: 16px;">For Sellers</p>
-                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--charcoal); margin-bottom: 1rem;">Sell with <em style="color: var(--sage-dark); font-style: italic;">Confidence</em></h3>
-                    <p style="font-size: 14px; color: var(--warm-gray); line-height: 1.8; margin-bottom: 2rem;">Staging tips, photography, pricing strategy, and a plan that gets your home sold.</p>
+                    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 37px; font-weight: 400; color: var(--charcoal); margin-bottom: 1rem;">Sell with <em style="color: var(--sage-dark); font-style: italic;">Confidence</em></h3>
+                    <p style="font-size: 19px; color: var(--warm-gray); line-height: 1.8; margin-bottom: 2rem;">Staging tips, photography, pricing strategy, and a plan that gets your home sold.</p>
                     <a href="sellers.html" class="secondary-button" style="color: var(--sage-dark); border-color: var(--sage-dark);">Seller Resources &rarr;</a>
                 </div>
             </div>
@@ -228,6 +228,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>

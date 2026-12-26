@@ -4,14 +4,15 @@
    ═══════════════════════════════════════ */
 
 // Navbar scroll effect
-window.addEventListener('scroll', function () {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 30) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
+// (transparent with a large logo at the top, turquoise bar after scrolling)
+const navbar = document.querySelector('.navbar');
+
+function updateNavbar() {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+}
+
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar();
 
 // Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -26,15 +27,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // Mobile menu toggle
-function toggleMobileMenu() {
-    const navMenu = document.querySelector('.nav-menu');
-    navMenu.classList.toggle('open');
+function toggleMobileMenu(open) {
+    const isOpen = navbar.classList.toggle('menu-open', open);
+    document.querySelector('.hamburger').setAttribute('aria-expanded', isOpen);
 }
 
 // Close mobile menu on link click
 document.querySelectorAll('.nav-menu a').forEach(link => {
     link.addEventListener('click', () => {
-        document.querySelector('.nav-menu').classList.remove('open');
+        toggleMobileMenu(false);
     });
 });
 

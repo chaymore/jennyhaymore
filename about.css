@@ -10,7 +10,7 @@
 
 .about-grid {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 400px 1fr;
     gap: 4rem;
     align-items: start;
 }
@@ -30,7 +30,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    font-size: 14px;
+    font-size: 19px;
     color: var(--warm-gray);
     border: 1px solid var(--border);
     box-shadow: 0 2px 12px rgba(58, 53, 48, 0.04);
@@ -38,7 +38,7 @@
 
 .about-card-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 29px;
     font-weight: 500;
     color: var(--charcoal);
 }
@@ -56,14 +56,14 @@
 
 .about-text-col h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
+    font-size: clamp(40px, 4.8vw, 56px);
     font-weight: 400;
     color: var(--charcoal);
     margin-bottom: 1.5rem;
 }
 
 .about-text-col p {
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.85;
     color: var(--warm-gray);
     margin-bottom: 1.2rem;
@@ -74,7 +74,7 @@
     padding: 1rem 0 1rem 1.5rem;
     margin: 2rem 0;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 29px;
     font-style: italic;
     color: var(--dusty-rose);
     line-height: 1.5;
@@ -108,7 +108,7 @@
 
 .pillar-number {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
+    font-size: 56px;
     font-weight: 300;
     color: var(--blush);
     line-height: 1;
@@ -117,14 +117,14 @@
 
 .pillar-card h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
+    font-size: 32px;
     font-weight: 500;
     color: var(--charcoal);
     margin-bottom: 1rem;
 }
 
 .pillar-card p {
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.8;
     color: var(--warm-gray);
 }

@@ -29,6 +29,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 
 body {
@@ -45,15 +46,15 @@ img {
 
 /* ── UTILITY ── */
 .container {
-    max-width: 1140px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 2rem;
 }
 
 .eyebrow {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-size: 16px;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--dusty-rose);
     margin-bottom: 14px;
@@ -75,53 +76,91 @@ img {
     background: var(--charcoal);
 }
 
-/* ── NAVIGATION ── */
+/* ── NAVIGATION ──
+   At the top of a page the bar is transparent and the logo is large.
+   script.js adds .scrolled, which shrinks the logo and shows the turquoise bar. */
 .navbar {
-    background: var(--turquoise);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    position: sticky;
+    --logo-size: clamp(220px, 21vw, 300px);
+    --nav-ink: white;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
-    padding: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    transition: box-shadow 0.3s ease;
+    background: transparent;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.home .navbar {
+    --nav-ink: var(--charcoal);
+}
+
+.navbar.scrolled,
+.navbar.menu-open {
+    --nav-ink: white;
+    background: var(--turquoise);
 }
 
 .navbar.scrolled {
+    --logo-size: 112px;
     box-shadow: 0 4px 20px rgba(23, 107, 102, 0.35);
 }
 
 .nav-container {
-    max-width: 1140px;
+    max-width: 1280px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 0.9rem 2rem;
+    align-items: flex-start;
+    padding: 1.25rem 2rem;
+    transition: padding 0.35s ease;
 }
 
+.navbar.scrolled .nav-container {
+    align-items: center;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.logo {
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+/* The logo file has about 9% of empty space on each side; the negative margin removes it. */
 .logo-img {
-    height: 92px;
-    width: auto;
+    height: var(--logo-size);
+    width: var(--logo-size);
+    max-width: none;
+    margin: calc(var(--logo-size) * -0.09);
     filter: brightness(0) invert(1);
+    transition: height 0.35s ease, width 0.35s ease, margin 0.35s ease;
+}
+
+.home .navbar:not(.scrolled):not(.menu-open) .logo-img {
+    filter: none;
 }
 
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 2rem;
+    gap: clamp(1.4rem, 2.2vw, 2.4rem);
     align-items: center;
+}
+
+.navbar:not(.scrolled) .nav-menu {
+    padding-top: 1rem;
 }
 
 .nav-menu a {
     text-decoration: none;
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 400;
-    letter-spacing: 2.5px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.84);
+    color: var(--nav-ink);
+    white-space: nowrap;
     transition: color 0.3s ease;
     position: relative;
 }
@@ -132,7 +171,7 @@ img {
     bottom: -4px;
     left: 0;
     width: 0;
-    height: 1.5px;
+    height: 2px;
     background: var(--dusty-rose);
     transition: width 0.3s ease;
 }
@@ -144,15 +183,15 @@ img {
 
 .nav-menu a:hover,
 .nav-menu a.active {
-    color: white;
+    color: var(--nav-ink);
 }
 
 .contact-btn {
     background: var(--dusty-rose) !important;
     color: white !important;
-    padding: 0.65rem 1.6rem !important;
+    padding: 0.9rem 1.8rem !important;
     border-radius: 50px !important;
-    letter-spacing: 2px !important;
+    letter-spacing: 1.5px !important;
     transition: background-color 0.3s ease, transform 0.2s ease !important;
 }
 
@@ -170,12 +209,12 @@ img {
     display: inline-block;
     background: var(--dusty-rose);
     color: white;
-    padding: 0.9rem 2.4rem;
+    padding: 1.15rem 2.6rem;
     text-decoration: none;
     border-radius: 50px;
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2.5px;
+    font-size: 16px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     transition: all 0.3s ease;
     border: none;
@@ -192,12 +231,12 @@ img {
     display: inline-block;
     background: transparent;
     color: var(--dusty-rose);
-    padding: 0.9rem 2.4rem;
+    padding: 1.15rem 2.6rem;
     text-decoration: none;
     border-radius: 50px;
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2.5px;
+    font-size: 16px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     border: 1.5px solid var(--dusty-rose);
     transition: all 0.3s ease;
@@ -230,7 +269,7 @@ img {
 
 .section-heading h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(32px, 4vw, 44px);
+    font-size: clamp(42px, 5vw, 62px);
     font-weight: 400;
     color: var(--charcoal);
     line-height: 1.2;
@@ -261,7 +300,7 @@ img {
 /* ── HERO (HOME) ── */
 .hero {
     background: linear-gradient(160deg, var(--warm-white) 0%, #F7EDE8 50%, var(--cream) 100%);
-    padding: 80px 0 0;
+    padding: 150px 0 0;
     position: relative;
     overflow: hidden;
 }
@@ -279,13 +318,18 @@ img {
 }
 
 .hero-content {
-    max-width: 1140px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 0 2rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
     gap: 4rem;
     align-items: center;
+}
+
+/* Leaves room for the large logo above the headline. */
+.hero-text {
+    padding-top: clamp(110px, 10vw, 150px);
 }
 
 .hero-text .eyebrow {
@@ -294,7 +338,7 @@ img {
 
 .hero-text h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(38px, 5vw, 60px);
+    font-size: clamp(48px, 6.4vw, 88px);
     font-weight: 400;
     color: var(--charcoal);
     line-height: 1.12;
@@ -307,11 +351,11 @@ img {
 }
 
 .hero-text .tagline {
-    font-size: 16px;
+    font-size: 22px;
     color: var(--warm-gray);
     margin-bottom: 2.2rem;
     line-height: 1.7;
-    max-width: 420px;
+    max-width: 540px;
 }
 
 .hero-image {
@@ -322,8 +366,8 @@ img {
 
 .hero-image .headshot {
     width: 100%;
-    max-width: 420px;
-    border-radius: 200px 200px 20px 20px;
+    max-width: 500px;
+    border-radius: 250px 250px 20px 20px;
     box-shadow: 0 20px 60px rgba(58, 53, 48, 0.12);
     object-fit: cover;
 }
@@ -350,13 +394,13 @@ img {
 
 .bio-content {
     text-align: center;
-    max-width: 700px;
+    max-width: 860px;
     margin: 0 auto;
 }
 
 .bio-content h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 40px;
+    font-size: clamp(42px, 5vw, 60px);
     font-weight: 400;
     color: var(--charcoal);
     margin-bottom: 0.4rem;
@@ -364,15 +408,15 @@ img {
 
 .bio-content .subtitle {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
+    font-size: 16px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--dusty-rose);
     margin-bottom: 2rem;
 }
 
 .bio-content .bio-text {
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.85;
     color: var(--warm-gray);
     margin-bottom: 2rem;
@@ -380,8 +424,8 @@ img {
 
 .learn-more {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2.5px;
+    font-size: 16px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--dusty-rose);
     text-decoration: none;
@@ -431,22 +475,22 @@ img {
 
 .listing-info h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 28px;
+    font-size: 37px;
     font-weight: 500;
     color: var(--charcoal);
     margin-bottom: 0.3rem;
 }
 
 .listing-address {
-    font-size: 14px;
+    font-size: 19px;
     color: var(--warm-gray);
     margin-bottom: 0.3rem;
 }
 
 .listing-details {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 15px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--dusty-rose);
 }
@@ -454,7 +498,7 @@ img {
 .live-listings-card {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
-    max-width: 860px;
+    max-width: 1080px;
     margin: 0 auto;
     overflow: hidden;
     background: white;
@@ -480,13 +524,14 @@ img {
 
 .live-listings-card h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
+    font-size: 42px;
     font-weight: 400;
     line-height: 1.1;
     margin-bottom: 1rem;
 }
 
 .live-listings-card p {
+    font-size: 20px;
     color: var(--warm-gray);
     margin-bottom: 1.75rem;
 }
@@ -519,7 +564,7 @@ img {
 .testimonial-card::before {
     content: '\201C';
     font-family: 'Cormorant Garamond', serif;
-    font-size: 80px;
+    font-size: 100px;
     color: var(--blush);
     position: absolute;
     top: 10px;
@@ -531,11 +576,11 @@ img {
     color: var(--gold);
     font-size: 1.1rem;
     margin-bottom: 1rem;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 .testimonial-text {
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.8;
     color: var(--warm-gray);
     margin-bottom: 1.2rem;
@@ -546,8 +591,8 @@ img {
 
 .client-name {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 16px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--dusty-rose);
     text-align: right;
@@ -580,21 +625,21 @@ img {
 
 .review-carousel {
     position: relative;
-    padding: 0 3.5rem;
+    padding: 0 4.5rem;
 }
 
 .review-control {
     position: absolute;
     top: 50%;
     z-index: 1;
-    width: 42px;
-    height: 42px;
+    width: 54px;
+    height: 54px;
     border: 1px solid var(--dusty-rose);
     border-radius: 50%;
     background: var(--warm-white);
     color: var(--dusty-rose-dark);
     cursor: pointer;
-    font-size: 22px;
+    font-size: 29px;
     line-height: 1;
     transform: translateY(-50%);
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -614,7 +659,7 @@ img {
 }
 
 .review-card {
-    flex: 0 0 min(380px, 86vw);
+    flex: 0 0 min(460px, 86vw);
     scroll-snap-align: start;
     background: white;
     border: 1px solid var(--border);
@@ -631,15 +676,15 @@ img {
 }
 
 .review-card p {
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.75;
     color: var(--warm-gray);
 }
 
 .review-name {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2.5px;
+    font-size: 15px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--dusty-rose);
     margin-top: auto;
@@ -668,7 +713,7 @@ img {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
-    max-width: 900px;
+    max-width: 1080px;
     margin: 0 auto;
 }
 
@@ -681,8 +726,8 @@ img {
 
 .contact-item h3 {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 15px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--dusty-rose);
     margin-bottom: 0.5rem;
@@ -691,7 +736,7 @@ img {
 .contact-item p,
 .contact-item a {
     color: var(--warm-gray);
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.6;
     text-decoration: none;
 }
@@ -711,7 +756,7 @@ img {
     padding: 0.9rem 1.2rem;
     border: 1.5px solid var(--border);
     border-radius: 12px;
-    font-size: 14px;
+    font-size: 19px;
     font-family: 'DM Sans', sans-serif;
     background: white;
     color: var(--charcoal);
@@ -750,20 +795,21 @@ footer {
 
 .footer-section h4 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 29px;
     font-weight: 400;
     color: white;
     margin-bottom: 1rem;
 }
 
 .footer-section p {
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.7;
     margin-bottom: 0.3rem;
+    overflow-wrap: anywhere;
 }
 
 .brokerage-address {
-    font-size: 14px;
+    font-size: 19px;
     font-style: normal;
     line-height: 1.7;
     margin-bottom: 0.3rem;
@@ -780,7 +826,7 @@ footer {
 .footer-section a {
     color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
-    font-size: 14px;
+    font-size: 19px;
     transition: color 0.3s ease;
 }
 
@@ -808,7 +854,7 @@ footer {
 }
 
 .footer-logo {
-    height: 40px;
+    height: 56px;
     width: auto;
     object-fit: contain;
     filter: invert(1);
@@ -822,14 +868,14 @@ footer {
 }
 
 .footer-brand-logo {
-    height: 88px;
+    height: 140px;
     filter: brightness(0) invert(1);
     mix-blend-mode: normal;
     opacity: 0.9;
 }
 
 .footer-office-logo {
-    height: 58px;
+    height: 80px;
     filter: none;
     mix-blend-mode: normal;
     opacity: 1;
@@ -837,18 +883,19 @@ footer {
 
 .footer-bottom {
     text-align: center;
-    font-size: 12px;
+    font-size: 16px;
     color: rgba(255, 255, 255, 0.4);
 }
 
 .footer-bottom .disclaimer {
     margin-top: 0.4rem;
-    font-size: 11px;
+    font-size: 16px;
 }
 
 /* ── PAGE HERO (inner pages) ── */
 .page-hero {
-    height: 320px;
+    min-height: 500px;
+    padding: 190px 1.5rem 70px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -862,7 +909,7 @@ footer {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(58, 53, 48, 0.55), rgba(58, 53, 48, 0.4));
+    background: linear-gradient(135deg, rgba(58, 53, 48, 0.68), rgba(58, 53, 48, 0.45));
 }
 
 .page-hero-content {
@@ -872,7 +919,8 @@ footer {
 
 .page-hero h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 5vw, 54px);
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.12;
     font-weight: 400;
     color: white;
     margin-bottom: 0.5rem;
@@ -881,7 +929,7 @@ footer {
 
 .page-hero p {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
+    font-size: 26px;
     font-style: italic;
     color: rgba(255, 255, 255, 0.8);
 }
@@ -894,7 +942,7 @@ footer {
     border-left: 3px solid var(--sage);
     box-shadow: 0 2px 20px rgba(58, 53, 48, 0.05);
     position: sticky;
-    top: 100px;
+    top: 140px;
 }
 
 .featured-testimonial .stars {
@@ -904,7 +952,7 @@ footer {
 }
 
 .featured-testimonial p {
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.8;
     color: var(--warm-gray);
     font-style: italic;
@@ -913,8 +961,8 @@ footer {
 
 .featured-testimonial span {
     font-family: 'Josefin Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 15px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--sage-dark);
 }
@@ -924,13 +972,56 @@ footer {
     display: none;
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: 2.4rem;
+    line-height: 1;
     cursor: pointer;
-    color: var(--charcoal);
+    color: var(--nav-ink);
     padding: 0.25rem 0.5rem;
 }
 
 /* ── RESPONSIVE ── */
+@media (max-width: 1120px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-menu,
+    .navbar:not(.scrolled) .nav-menu {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--turquoise);
+        box-shadow: 0 8px 24px rgba(23, 107, 102, 0.24);
+        padding: 1rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .navbar.menu-open .nav-menu {
+        display: flex;
+    }
+
+    /* Keeps the whole menu on screen when it is opened at the top of the page. */
+    .navbar.menu-open {
+        --logo-size: 112px;
+    }
+
+    .nav-menu li {
+        padding: 0.85rem 2rem;
+    }
+
+    .nav-menu a {
+        font-size: 20px;
+    }
+
+    .nav-menu a::after {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .footer-content {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -951,8 +1042,16 @@ footer {
         margin: 0 auto;
     }
 
+    .hero-text {
+        padding-top: 0;
+    }
+
+    .hero {
+        padding-top: 270px;
+    }
+
     .hero-image .headshot {
-        max-width: 320px;
+        max-width: 400px;
     }
 
     .contact-grid {
@@ -966,61 +1065,33 @@ footer {
         padding: 0 1.25rem;
     }
 
-    .nav-container {
-        padding: 0.7rem 1.25rem;
-    }
-
-    .logo-img {
-        height: 76px;
-    }
-
-    .hamburger {
-        display: block;
-        color: white;
-    }
-
-    .nav-menu {
-        display: none;
-        flex-direction: column;
-        gap: 0;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--turquoise);
-        box-shadow: 0 8px 24px rgba(23, 107, 102, 0.24);
-        padding: 1rem 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .nav-menu.open {
-        display: flex;
-    }
-
-    .nav-menu li {
-        padding: 0.85rem 2rem;
-    }
-
-    .nav-menu a::after {
-        display: none;
-    }
-
-    .contact-btn {
-        margin: 0.5rem 2rem !important;
-        display: inline-block !important;
-        text-align: center;
-    }
-
     .navbar {
-        position: relative;
+        --logo-size: 210px;
+    }
+
+    .navbar.scrolled,
+    .navbar.menu-open {
+        --logo-size: 96px;
+    }
+
+    .nav-container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 
     .hero {
-        padding: 50px 0 0;
+        padding-top: 235px;
     }
 
-    .hero-text h1 {
-        font-size: 36px;
+    .page-hero {
+        padding-top: 220px;
+    }
+
+    .cta-button,
+    .secondary-button {
+        padding: 1.1rem 1.4rem;
+        letter-spacing: 1px;
+        text-align: center;
     }
 
     .section-pad {
@@ -1046,7 +1117,7 @@ footer {
     }
 
     .live-listings-card h3 {
-        font-size: 30px;
+        font-size: 36px;
     }
 
     .review-scroll-section {
@@ -1054,7 +1125,7 @@ footer {
     }
 
     .review-carousel {
-        padding: 0 0 3.75rem;
+        padding: 0 0 4.75rem;
     }
 
     .review-control {
@@ -1064,11 +1135,11 @@ footer {
     }
 
     .review-control.previous {
-        left: calc(50% - 48px);
+        left: calc(50% - 62px);
     }
 
     .review-control.next {
-        right: calc(50% - 48px);
+        right: calc(50% - 62px);
     }
 
     .review-track {
@@ -1078,7 +1149,7 @@ footer {
     }
 
     .review-card {
-        flex-basis: min(82vw, 340px);
+        flex-basis: min(84vw, 400px);
         padding: 1.5rem;
     }
 

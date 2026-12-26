@@ -10,7 +10,7 @@
 
 .intro-grid {
     display: grid;
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: 1fr 420px;
     gap: 4rem;
     align-items: start;
 }
@@ -37,14 +37,14 @@
 
 .intro-text h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
+    font-size: clamp(40px, 4.8vw, 56px);
     font-weight: 400;
     color: var(--charcoal);
     margin-bottom: 1.5rem;
 }
 
 .intro-text p {
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.85;
     color: var(--warm-gray);
     margin-bottom: 1.2rem;
@@ -64,7 +64,7 @@
 }
 
 .tip-card {
-    flex: 0 1 340px;
+    flex: 0 1 385px;
     background: white;
     border-radius: 16px;
     padding: 2rem 1.75rem;
@@ -80,7 +80,7 @@
 
 .tip-number {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
+    font-size: 56px;
     font-weight: 300;
     color: var(--blush);
     line-height: 1;
@@ -89,7 +89,7 @@
 
 .tip-card h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
+    font-size: 29px;
     font-weight: 500;
     color: var(--charcoal);
     margin-bottom: 0.75rem;
@@ -104,10 +104,10 @@
 }
 
 .tip-card ul li {
-    font-size: 13px;
+    font-size: 18px;
     line-height: 1.65;
     color: var(--warm-gray);
-    padding-left: 1.1rem;
+    padding-left: 1.5rem;
     position: relative;
 }
 
@@ -116,7 +116,7 @@
     position: absolute;
     left: 0;
     color: var(--sage);
-    font-size: 11px;
+    font-size: 16px;
 }
 
 /* Staging Showcase */
@@ -136,13 +136,13 @@
 
 .staging-heading {
     margin: 0;
-    max-width: 700px;
+    max-width: 860px;
     text-align: left;
 }
 
 .staging-heading p:last-child {
     color: var(--warm-gray);
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.8;
     margin-top: 1rem;
 }
@@ -154,14 +154,14 @@
 }
 
 .staging-control {
-    width: 42px;
-    height: 42px;
+    width: 54px;
+    height: 54px;
     border: 1px solid var(--dusty-rose);
     border-radius: 50%;
     background: white;
     color: var(--dusty-rose-dark);
     cursor: pointer;
-    font-size: 22px;
+    font-size: 29px;
     line-height: 1;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -207,8 +207,8 @@
 .staging-slide figcaption {
     font-family: 'Josefin Sans', sans-serif;
     color: var(--warm-gray);
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 15px;
+    letter-spacing: 1.5px;
     margin-top: 0.75rem;
     text-transform: uppercase;
 }
@@ -220,21 +220,21 @@
 }
 
 .cta-banner-inner {
-    max-width: 620px;
+    max-width: 780px;
     margin: 0 auto;
     text-align: center;
 }
 
 .cta-banner-inner h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 44px;
+    font-size: clamp(42px, 5vw, 62px);
     font-weight: 400;
     color: var(--charcoal);
     margin-bottom: 1rem;
 }
 
 .cta-banner-inner p {
-    font-size: 15px;
+    font-size: 20px;
     line-height: 1.85;
     color: var(--warm-gray);
     margin-bottom: 2rem;
@@ -266,7 +266,7 @@
 
     .tips-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .tip-card {
