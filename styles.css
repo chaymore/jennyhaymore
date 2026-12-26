@@ -617,6 +617,7 @@ img {
     scroll-snap-type: x mandatory;
     padding: 0.25rem;
     scrollbar-width: none;
+    transition: opacity 0.4s ease;
 }
 
 .review-track::-webkit-scrollbar {

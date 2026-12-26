@@ -125,7 +125,50 @@ document.querySelectorAll('.review-track').forEach((track) => {
         });
         carousel.appendChild(control);
     });
+
+    startAutoScroll(track, carousel);
 });
+
+// Moves a review carousel forward one card every few seconds, then starts over.
+// It waits while someone is reading (mouse over it, keyboard focus, an opened review),
+// for a while after they touch or scroll it, and when it is off screen.
+function startAutoScroll(track, carousel) {
+    const STEP_MS = 4500;
+    const WAIT_AFTER_USE_MS = 10000;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    let onScreen = false;
+    let waitUntil = 0;
+
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }, { threshold: 0.4 }).observe(carousel);
+
+    ['pointerdown', 'touchmove', 'wheel', 'keydown'].forEach((type) => {
+        carousel.addEventListener(type, () => { waitUntil = Date.now() + WAIT_AFTER_USE_MS; }, { passive: true });
+    });
+
+    const isBusy = () => !onScreen
+        || document.hidden
+        || Date.now() < waitUntil
+        || (canHover && carousel.matches(':hover'))
+        || carousel.querySelector(':focus-visible, .review-text.open');
+
+    setInterval(() => {
+        if (isBusy()) return;
+
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) {
+            track.style.opacity = '0';
+            setTimeout(() => {
+                track.scrollTo({ left: 0, behavior: 'instant' });
+                track.style.opacity = '';
+            }, 400);
+            return;
+        }
+
+        const [first, second] = track.children;
+        track.scrollBy({ left: second.offsetLeft - first.offsetLeft, behavior: 'smooth' });
+    }, STEP_MS);
+}
 
 document.querySelectorAll('[data-staging-track]').forEach((track) => {
     const controls = track.closest('.staging-showcase')?.querySelectorAll('[data-staging-direction]') || [];
