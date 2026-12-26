@@ -681,6 +681,37 @@ img {
     color: var(--warm-gray);
 }
 
+/* Two classes so this wins over the .review-card p rules. */
+.review-card .review-text {
+    white-space: pre-line;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    overflow: hidden;
+}
+
+.review-card .review-text.open {
+    display: block;
+}
+
+.review-more {
+    align-self: flex-start;
+    padding: 0.35rem 0;
+    border: none;
+    background: none;
+    color: var(--dusty-rose-dark);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.review-more[hidden] {
+    display: none;
+}
+
 .review-name {
     font-family: 'Josefin Sans', sans-serif;
     font-size: 15px;

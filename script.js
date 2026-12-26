@@ -41,6 +41,21 @@ document.querySelectorAll('.nav-menu a').forEach(link => {
 
 // Keep review copy and privacy-safe names consistent wherever the carousel appears.
 const reviews = [
+    // Google reviews, copied word for word
+    ["Madi S.", "Jenny is an absolutely amazing realtor! As first time home buyers, she made the whole process easy to understand! Even though we experienced some unexpected hurdles out of our control, Jenny navigated them flawlessly, and made sure we ended up happy with the situation. Jenny handles every interaction with compassion and skill, I would absolutely recommend her to anyone! She is also connected with many fantastic professionals in related fields and provided helpful recommendations. Jenny is experienced, knowledgeable, and a fantastic realtor!"],
+    ["Bri S.", "Jenny was incredible! She staged, cleaned, and was so helpful all around. Because of that, our house sold the first day! Best realtor!"],
+    ["Chantelle W.", "We hired Jenny to sell our home and I would 100% recommend her. She went above and beyond to help us get our home sold. No detail was missed, she treated our home like it was her own. We had already left the state so Jenny helped us take care of all of the little things and arranged any home fixes we needed to accomplish. If you want a hands on realtor who treats you like family and will make you feel like your home is her top priority, then hire her. You won’t regret it."],
+    ["Desiree B.", "From the moment we met Jenny, we knew we were in good hands. She came prepared with everything we should know (but didn’t) and walked with us through every step. Jenny simultaneously helped us sell our home and purchase our new home! From helping to repaint baseboards to scheduling viewings, she was the best partner we could have ever asked for. Her kindness and attention to detail ensured successful transactions for all parties involved. We are truly thankful for everything she did!"],
+    ["Candice L.", "Jenny is FANTASTIC! I was an out of state buyer and she knew the area and found me the perfect home. She goes above and beyond for her clients. Jenny was reliable and prompt at getting back with me. The transaction was fast and easy and I will for sure be using her in the future!"],
+    ["David K.", "Jenny was more than just a realtor. She walked us through every step of the way and never made us feel less than in any knowledge. She worked to get us the best deal and was transparent throughout the whole process. Dedicated to her craft and the people she helps, you get an amazing ally in a very competitive market. We’re very grateful she worked with us and got everything we asked for!"],
+    ["Neeti K.", "Jenny working with you was such a wonderful experience, and we are truly grateful for everything you did for us. Your patience, kindness, dedication, and genuine care made us feel comfortable and confident throughout the entire process. You were always available, answered every question, guided us through every step, and went above and beyond what we could have ever expected.\n\nWhat really makes her special is that she don't just treat people like clients; she make them feel valued and cared for. Her professionalism, honesty, and personal touch made all the difference. We feel so fortunate to have had her by our side and would recommend her wholeheartedly to anyone looking for someone who truly puts their clients first.\n\nThank you for making this such a memorable and positive experience. She is truly exceptional at what she do!"],
+    ["Brittany S.", "I had such a great experience working with Jenny as my realtor. We had a tricky situation, and she went above and beyond to make such a stressful time move as smoothly as possible. The personal sacrifices Jenny makes are unmatched by any other realtors out there. I will always recommend her to anyone I know looking to buy or sell a home in the OKC area."],
+    ["Marissa B.", "Jenny is exceptional. Her attention to detail and prompt responses make her the full package. As a real estate agent myself and being out of state, I wanted the best to care for my family. In working with her, the process felt easy and we felt well cared for. Highly recommend."],
+    ["Andrew M.", "Jenny is absolutely amazing. I highly recommend her due to her professionalism, kindness and great communication. She is the very best around!"],
+    ["Kate B.", "Jenny is so much more than just your average realtor!!!! Get your hopes up, I promise she’ll go above and beyond them!\n\nJenny knew everything we didn’t and helped us feel confident in the house buying process. She became a dear friend over the time we spent house hunting and she’s kept in touch ever since. She had our back and put our interests first every time, even when it was inconvenient for her. We had such a great experience buying with her that we also sold our home with her when the time came to move. She went the extra mile getting our house ready to sell and had it up and sold within a month even selling at a less than ideal time of year (October).\n\nYou’re missing out on being so well taken care of if you choose anyone else."],
+    ["Tabitha F.", "Jenny is one of the best realtors you can get. She goes the extra mile with EVERYTHING. She is well informed and extremely competent. I will be keeping her involved in every future home sale or purchase because she is just that good."],
+    ["Donovan M.", "I’ve had the pleasure of working with Jenny for several months, as my landlord, and I can honestly say she has been wonderful to work with. She is responsive, understanding, professional, and genuinely cares about making sure you have a positive experience. Anytime I’ve had a question or needed something, she has been helpful and easy to communicate with. It’s refreshing to work with someone who is respectful, accommodating, and treats you like a person rather than just a tenant. My experience has been nothing but positive, and I would absolutely recommend her to anyone looking for a reliable and trustworthy landlord. You’ll be in good hands!"],
+    // Earlier reviews
     ['Heather E.', 'We absolutely loved working with Jenny Haymore as our realtor! We had unique needs and felt like Jenny did not rush us and truly listened. She was warm, professional, customized, and detailed, and went above and beyond before, during, and even after we closed.'],
     ['Allison and Art C.', 'If you are not working with Jenny to buy or sell, you are missing out! From staging to curb appeal to picking up packages after closing, she helped us have a low-stress selling experience. She listens, remembers, and follows through on her commitments.'],
     ['Michael K.', 'Jenny is amazing! If you are a seller looking for a realtor who is on top of everything and meticulously prepared, she is who you want. She goes above and beyond.'],
@@ -64,7 +79,7 @@ document.querySelectorAll('.review-track').forEach((track) => {
     track.innerHTML = reviews.map(([name, review]) => `
         <article class="review-card">
             <div class="stars" aria-label="Five out of five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p>${review}</p>
+            <p class="review-text">${review}</p>
             <p class="review-name">${name}</p>
         </article>
     `).join('');
@@ -73,6 +88,30 @@ document.querySelectorAll('.review-track').forEach((track) => {
     carousel.className = 'review-carousel';
     track.parentElement.insertBefore(carousel, track);
     carousel.appendChild(track);
+
+    // Long reviews are shortened to a few lines with a "Read more" button.
+    track.querySelectorAll('.review-text').forEach((text) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'review-more';
+        button.textContent = 'Read more';
+        button.setAttribute('aria-expanded', 'false');
+        button.addEventListener('click', () => {
+            const open = text.classList.toggle('open');
+            button.textContent = open ? 'Read less' : 'Read more';
+            button.setAttribute('aria-expanded', open);
+        });
+        text.after(button);
+    });
+
+    const updateReadMore = () => {
+        track.querySelectorAll('.review-text:not(.open)').forEach((text) => {
+            text.nextElementSibling.hidden = text.scrollHeight <= text.clientHeight + 2;
+        });
+    };
+    updateReadMore();
+    window.addEventListener('resize', updateReadMore);
+    document.fonts?.ready.then(updateReadMore);
 
     ['previous', 'next'].forEach((direction) => {
         const control = document.createElement('button');
